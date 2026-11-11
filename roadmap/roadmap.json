@@ -1,0 +1,79 @@
+{
+  "schema": "name-roadmap/v1",
+  "file": "roadmap",
+  "updatedAt": "2026-11-11T22:59:00+11:00",
+  "project": {
+    "key": "astro-utils",
+    "title": "Astro Utils",
+    "status": "active",
+    "summary": "Lightweight TypeScript library for sun and moon positions, phases, rise/set times, and related astronomical calculations."
+  },
+  "items": [
+    {
+      "id": "export-public-api",
+      "title": "Export documented astronomy APIs from src/index.ts",
+      "group": "packaging",
+      "notes": "Barrel currently re-exports only constants, altitude, and approxTransit. README features (getSunPosition, getSunTimes, getMoonPosition, getMoonTimes, getMoonPhase, compass helpers) must be importable from the package entry."
+    },
+    {
+      "id": "add-behavioural-tests",
+      "title": "Add golden-vector Jest tests for sun and moon APIs",
+      "group": "testing",
+      "notes": "Cover known dates/locations for position, rise/set, and phase. Include polar and missing moonrise/moonset cases. Place tests under __tests__/**/*.test.ts."
+    },
+    {
+      "id": "require-real-tests",
+      "title": "Stop allowing an empty Jest suite to pass",
+      "group": "testing",
+      "notes": "Remove --passWithNoTests from default test scripts once at least one behavioural test exists so ci/prepublish cannot go green with zero coverage."
+    },
+    {
+      "id": "moon-phase-timezone-hardening",
+      "title": "Make getMoonPhase timezone-independent and epoch-safe",
+      "group": "lunar",
+      "notes": "Remove hard-coded UTC+11 assumptions, fix local Date construction for the epoch, normalize negative age modulo the synodic month, and compute next new/full moon from the input date."
+    },
+    {
+      "id": "polar-sun-times-edges",
+      "title": "Handle polar day/night in getSunTimes without Invalid Date",
+      "group": "solar",
+      "notes": "Clamp or null out hourAngle when acos domain fails; represent missing rise/set clearly instead of NaN daylight strings."
+    },
+    {
+      "id": "moon-times-edge-signals",
+      "title": "Fix getMoonTimes hour-zero and always-up/down signalling",
+      "group": "lunar",
+      "notes": "Use explicit undefined checks so a rise/set at hour 0 is kept. Do not report azimuth 0 / empty direction as a real event when time is missing."
+    },
+    {
+      "id": "document-azimuth-conventions",
+      "title": "Document south-based vs north-based azimuth in README and api docs",
+      "group": "docs",
+      "notes": "Position APIs use south-based azimuth; compass helpers return north-based bearings. Spell this out for consumers."
+    },
+    {
+      "id": "readme-usage-examples",
+      "title": "Add install and usage examples to the README",
+      "group": "docs",
+      "notes": "Show npm install/build and one solar plus one lunar call so newcomers do not need to read source first."
+    },
+    {
+      "id": "unify-refraction-policy",
+      "title": "Align atmospheric refraction between sun and moon position APIs",
+      "group": "correctness",
+      "notes": "Moon altitude applies refraction today; sun altitude does not. Choose one documented policy and apply it consistently."
+    },
+    {
+      "id": "package-metadata-cleanup",
+      "title": "Replace placeholder package author and align description with README",
+      "group": "packaging",
+      "notes": "package.json still has author Your Name and a thinner description than the README product summary."
+    },
+    {
+      "id": "packaging-build-hygiene",
+      "title": "Remove or wire unused Rollup config and stabilize prepare script",
+      "group": "packaging",
+      "notes": "Supported build is tsc. Dead rollup.config.js and husky prepare without hooks confuse install/build. Keep documented scripts truthful."
+    }
+  ]
+}

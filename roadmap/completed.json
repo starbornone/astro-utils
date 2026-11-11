@@ -1,0 +1,75 @@
+{
+  "schema": "name-roadmap/v1",
+  "file": "completed",
+  "updatedAt": "2026-11-11T22:59:00+11:00",
+  "project": {
+    "key": "astro-utils",
+    "title": "Astro Utils",
+    "status": "active"
+  },
+  "items": [
+    {
+      "id": "solar-position-api",
+      "title": "Implement sun position altitude and azimuth",
+      "group": "solar",
+      "notes": "Shipped per README solar calculations; see getSunPosition.",
+      "completedAt": "2026-11-11T22:59:00+11:00"
+    },
+    {
+      "id": "solar-times-api",
+      "title": "Implement sunrise, twilight, golden hour, noon, nadir, and daylight duration",
+      "group": "solar",
+      "notes": "Shipped per README solar feature list; see getSunTimes.",
+      "completedAt": "2026-11-11T22:59:00+11:00"
+    },
+    {
+      "id": "lunar-position-api",
+      "title": "Implement moon position altitude, azimuth, and distance",
+      "group": "lunar",
+      "notes": "Shipped per README lunar calculations; see getMoonPosition.",
+      "completedAt": "2026-11-11T22:59:00+11:00"
+    },
+    {
+      "id": "lunar-times-api",
+      "title": "Implement moonrise and moonset with compass directions",
+      "group": "lunar",
+      "notes": "Shipped per README; see getMoonTimes and getCompassAzimuth.",
+      "completedAt": "2026-11-11T22:59:00+11:00"
+    },
+    {
+      "id": "lunar-phase-api",
+      "title": "Implement moon phase determination and illumination percentage",
+      "group": "lunar",
+      "notes": "Shipped per README; see getMoonPhase. Correctness hardening remains a separate todo.",
+      "completedAt": "2026-11-11T22:59:00+11:00"
+    },
+    {
+      "id": "julian-conversions",
+      "title": "Implement Julian date conversion helpers",
+      "group": "coordinates",
+      "notes": "Shipped per README coordinate conversions; see toJulian, fromJulian, toDays.",
+      "completedAt": "2026-11-11T22:59:00+11:00"
+    },
+    {
+      "id": "azimuth-compass",
+      "title": "Implement azimuth to compass direction helpers",
+      "group": "coordinates",
+      "notes": "Shipped per README; see azimuthToDirection, normalizeAzimuth, getCompassAzimuth.",
+      "completedAt": "2026-11-11T22:59:00+11:00"
+    },
+    {
+      "id": "typescript-tooling-baseline",
+      "title": "Establish TypeScript build, ESLint, Prettier, and Jest scripts",
+      "group": "tooling",
+      "notes": "package.json scripts cover build, typecheck, lint, format, test, and npm run ci.",
+      "completedAt": "2026-11-11T22:59:00+11:00"
+    },
+    {
+      "id": "agent-docs-set",
+      "title": "Add AGENTS.md, docs/, and name-roadmap JSON set",
+      "group": "docs",
+      "notes": "Agent-ready documentation slice derived from the README: overview, architecture, getting started, development, contributing, decisions, API outline, roadmap format.",
+      "completedAt": "2026-11-11T22:59:00+11:00"
+    }
+  ]
+}

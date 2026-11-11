@@ -22,6 +22,14 @@ A lightweight astronomy calculation library for JavaScript/TypeScript applicatio
   - Julian date conversions
   - Azimuth to compass direction
 
+## Documentation
+
+- [Overview](docs/overview.md) — what the library is and is not
+- [AGENTS.md](AGENTS.md) — working agreements for coding agents
+- [Roadmap](roadmap/roadmap.json) — prioritized todo items
+
+Further reading: [getting started](docs/getting-started.md), [architecture](docs/architecture.md), [API outline](docs/api.md), [development](docs/development.md).
+
 ## Resources
 
 - Sunrise Equation: <https://en.wikipedia.org/wiki/Sunrise_equation>
